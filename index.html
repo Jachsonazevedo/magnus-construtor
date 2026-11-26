@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#183225">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Magnus">
+<link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg">
+<title>Construtor Magnus Paraíso</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: app de obra no celular — barra verde no topo, etapas em abas roláveis, cartões de formulário em coluna única */
+:root{
+  --bg:#f4f0e6; --surface:#ffffff; --surface-2:#ece6d7; --line:#ddd4bf;
+  --fg:#16241b; --muted:#5f6c63; --brand:#183225; --brand-2:#24452f; --on-brand:#f6f1e6;
+  --gold:#a8822e; --gold-2:#e3c578; --ok:#2f7d4f; --warn:#b7791f; --bad:#b4442f;
+  --display:'Cormorant Garamond',Georgia,serif; --body:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1a13; --surface:#15251b; --surface-2:#1c3024; --line:#2a4433;
+  --fg:#eef0e8; --muted:#a3b2a7; --brand:#0b1610; --brand-2:#1d3a28; --on-brand:#f1ead8;
+  --gold:#e0c172; --gold-2:#e3c578; --ok:#5cc58a; --warn:#e2ab4f; --bad:#e8836e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a13; --surface:#15251b; --surface-2:#1c3024; --line:#2a4433;
+  --fg:#eef0e8; --muted:#a3b2a7; --brand:#0b1610; --brand-2:#1d3a28; --on-brand:#f1ead8;
+  --gold:#e0c172; --gold-2:#e3c578; --ok:#5cc58a; --warn:#e2ab4f; --bad:#e8836e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--brand)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--on-brand)}
+.topo .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.topo h1{font-size:1.35rem;letter-spacing:.02em}
+.topo small{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.topo .esp{flex:1}
+.voltar{background:none;border:0;color:var(--on-brand);font-size:1.4rem;padding:4px 8px 4px 0;cursor:pointer}
+.estado{font-size:.8rem;font-weight:700;color:#c8d3c9;white-space:nowrap}
+.abas{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:none;border:1px solid rgba(227,197,120,.35);background:transparent;color:var(--on-brand);border-radius:999px;padding:.45em .95em;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;gap:6px;align-items:center}
+.aba[aria-selected="true"]{background:var(--gold-2);color:#183225;border-color:var(--gold-2)}
+.aba .ponto{width:8px;height:8px;border-radius:50%;background:#7f8d83}
+.aba .ponto.ok{background:#5cc58a}
+main{padding-block:18px 120px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px}
+.pilha{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card>*{min-width:0}
+.eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.titulo-etapa h2{font-size:1.9rem;margin-top:4px}
+.titulo-etapa p{color:var(--muted);margin:6px 0 0;max-width:62ch}
+label.campo{display:grid;gap:6px;font-size:.84rem;font-weight:700}
+label.campo span.ajuda{font-weight:500;color:var(--muted);font-size:.78rem}
+input[type=text],input[type=tel],input[type=number],input[type=date],input[type=password],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.7em .8em;font-size:16px;min-width:0}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.duas,.tres{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:.8em 1.25em;font-weight:800;font-size:.9rem;cursor:pointer;background:var(--surface-2);color:var(--fg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.principal{background:var(--brand);color:var(--on-brand)}
+.btn.ouro{background:var(--gold-2);color:#183225}
+.btn.perigo{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn.pequeno{padding:.65em 1em;font-size:.84rem;min-height:40px}
+.linha-btn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.4em .85em;font-size:.82rem;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.nota{font-size:.8rem;color:var(--muted)}
+.vazio{text-align:center;padding:32px 18px;color:var(--muted)}
+.vazio h2{color:var(--fg);font-size:1.6rem;margin-bottom:8px}
+/* lista */
+.prop{display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.prop .capa{width:64px;height:64px;border-radius:12px;background:var(--surface-2) center/cover;flex:none}
+.prop .info{flex:1;min-width:0}
+.prop b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prop span{font-size:.8rem;color:var(--muted)}
+.pill{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.35em .7em;border-radius:999px;white-space:nowrap}
+.pill.rascunho{background:var(--surface-2);color:var(--muted)}
+.pill.revisao{background:#f3e3bf;color:#7a5512}
+.pill.pronta{background:#cfe9d8;color:#1d5c37}
+.pill.publicada{background:var(--brand);color:var(--gold-2)}
+/* imagens */
+.solta{border:2px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--surface)}
+.solta.sobre{border-color:var(--gold);background:var(--surface-2)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.foto{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid}
+.foto .img{aspect-ratio:4/3;background:var(--surface-2) center/cover;position:relative}
+.foto .tag{position:absolute;left:6px;top:6px;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.25em .55em;border-radius:999px;background:rgba(0,0,0,.65);color:#fff}
+.foto .tag.antes{background:#6b6b6b}.foto .tag.conceito{background:#1f7a8c}.foto .tag.noite{background:#2b2f6b}.foto .tag.tecnico{background:#7a5512}.foto .tag.obra{background:#2f7d4f}
+.foto .corpo{padding:8px;display:grid;gap:6px}
+.foto select,.foto input{font-size:13px;padding:.45em .55em}
+.foto .acoes{display:flex;gap:4px;justify-content:space-between}
+.foto .acoes button{background:var(--surface-2);border:0;border-radius:8px;padding:.35em .6em;cursor:pointer;font-size:.8rem}
+.fila{display:grid;gap:6px;font-size:.82rem}
+.fila div{display:flex;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+/* orçamento */
+.grupo{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.grupo>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;font-weight:800}
+.grupo>summary::-webkit-details-marker{display:none}
+.grupo>summary .v{font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+.tab-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+table.orc{width:100%;border-collapse:collapse;font-size:.85rem;min-width:540px}
+.orc th{text-align:left;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px;background:var(--surface-2)}
+.orc td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.orc td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.orc input{padding:.45em .5em;font-size:15px;border-radius:8px}
+.orc input.q{width:86px;text-align:right}.orc input.p{width:110px;text-align:right}
+.orc input.d{min-width:200px}
+.orc tr.sem td:first-child{color:var(--muted)}
+.orc .rm{background:none;border:1px solid var(--line);border-radius:10px;color:var(--bad);cursor:pointer;font-size:1.05rem;width:40px;height:40px}
+@media(max-width:640px){
+  table.orc{min-width:0}
+  .orc thead{display:none}
+  .orc tr{display:grid;grid-template-columns:64px 1fr 1fr 40px;gap:6px 8px;padding:10px 12px;border-top:1px solid var(--line);align-items:end}
+  .orc td{border:0;padding:0;display:grid;gap:2px;min-width:0}
+  .orc td[data-l]::before{content:attr(data-l);font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .orc td:first-child{grid-column:1/-1}
+  .orc td.num{grid-column:1/-2;grid-row:3;text-align:left;font-size:.85rem}
+  .orc td:last-child{grid-row:2;grid-column:4}
+  .orc input.q,.orc input.p,.orc input.d,.orc input.u{width:100%;min-width:0}
+}
+.check{margin:0;padding:0}
+.totais{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--brand);color:var(--on-brand);border-radius:var(--r);padding:12px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.totais small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#b9c5bb;font-weight:800}
+.totais b{font-variant-numeric:tabular-nums;font-size:1rem}
+.totais .t b{color:var(--gold-2)}
+@media(max-width:480px){.totais{grid-template-columns:1fr 1fr}.totais .t{grid-column:span 2}}
+/* revisão */
+.check{display:grid;gap:8px}
+.check li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.check ul{margin:0;padding:0;display:grid;gap:8px}
+.mark{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.75rem;font-weight:900;color:#fff;background:var(--bad)}
+.mark.ok{background:var(--ok)}.mark.aviso{background:var(--warn)}
+.assin{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:560px){.assin{grid-template-columns:1fr}}
+.assin .card{gap:8px}
+.assin .quem{font-size:.8rem;color:var(--muted)}
+.selo-ok{color:var(--ok);font-weight:800}
+.analise{display:grid;gap:12px}
+.analise .bloco{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.analise h3{font-size:1.25rem;margin-bottom:6px}
+.analise ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.9rem}
+.grav-alta{color:var(--bad);font-weight:800}.grav-media{color:var(--warn);font-weight:800}.grav-baixa{color:var(--muted);font-weight:800}
+.aviso-geral{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:.85rem}
+.salvo{color:var(--ok)}.salvando{color:var(--gold-2)}.erro{color:#ffb4a5}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:.7em 1.1em;border-radius:999px;font-size:.85rem;font-weight:700;z-index:50;max-width:90vw}
+.toast-btn{background:var(--gold-2);color:#183225;border:0;border-radius:999px;padding:.3em .8em;font-weight:800;margin-left:8px;cursor:pointer}
+.confirmar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>window.MAGNUS_WEB=true;window.MAGNUS_CFG={"owner": "Jachsonazevedo", "dados": "magnus-dados", "fotos": "magnus-fotos", "branch": "main", "acesso": null};</script>
+<script>/* Adaptador GitHub do Construtor Magnus Paraíso.
+   Faz o app (escrito para o Claude.ai) rodar como site comum:
+   - login com UMA senha da equipe (o token do GitHub fica cifrado no site e só abre com a senha);
+   - dados em JSON num repositório PRIVADO (magnus-dados);
+   - fotos num repositório separado (magnus-fotos);
+   - "tempo real" por consulta a cada 15 s (consulta condicional, não gasta limite quando nada mudou). */
+(() => {
+  "use strict";
+  const CFG = window.MAGNUS_CFG;
+  const API = CFG.apiBase || "https://api.github.com";
+  const RAW = CFG.rawBase || "https://raw.githubusercontent.com";
+  const BR = CFG.branch || "main";
+  const PESSOAS = { alexandre: "Alexandre", hilton: "Hilton", engenheiro: "Engenheiro", arquiteto: "Arquiteto", jachson: "Jachson" };
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+
+  let TOKEN = ls.get("magnus.token"), QUEM = ls.get("magnus.quem");
+  let pronto = null;
+  const esperaLogin = new Promise(r => (pronto = r));
+
+  /* ---------- utilidades ---------- */
+  const b64e = str => { const b = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+  const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, "")), c => c.charCodeAt(0)));
+  const blobB64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+  const caminho = p => p.split("/").map(encodeURIComponent).join("/");
+  const urlConteudo = (repo, p) => `${API}/repos/${CFG.owner}/${repo}/contents/${caminho(p)}`;
+  const erro = (code, message) => ({ code, message: message || code });
+  async function gh(url, opt = {}) {
+    const r = await fetch(url, Object.assign({}, opt, { cache: "no-store", headers: Object.assign({ Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json" }, opt.headers || {}) }));
+    if (r.status === 401) { sair(true); throw erro("revoked", "Senha expirada"); }
+    return r;
+  }
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function mescla(base, add) {
+    const out = Object.assign({}, base);
+    for (const [k, v] of Object.entries(add)) {
+      if (v && typeof v === "object" && !Array.isArray(v) && out[k] && typeof out[k] === "object" && !Array.isArray(out[k])) out[k] = mescla(out[k], v);
+      else out[k] = v;
+    }
+    return out;
+  }
+
+  /* ---------- cache local + assinaturas ---------- */
+  const docs = new Map();   // caminho do doc -> { sha, data }
+  const porSha = new Map(); // sha -> data
+  const subs = new Set();   // { tipo: "doc"|"col", path, cb, err }
+  const arq = p => p + ".json";
+  const snapDoc = (p) => { const d = docs.get(p); const data = d ? d.data : undefined; return { id: p.split("/").pop(), exists: !!d, data: () => data, metadata: { fromCache: false, hasPendingWrites: false } }; };
+  function snapCol(p) {
+    const pref = p + "/", n = p.split("/").length + 1;
+    const lista = [...docs.keys()].filter(k => k.startsWith(pref) && k.split("/").length === n).sort().map(k => snapDoc(k));
+    return { docs: lista, size: lista.length, empty: !lista.length, docChanges: () => [], metadata: { fromCache: false, hasPendingWrites: false } };
+  }
+  function avisa(path) {
+    for (const s of subs) {
+      if (s.tipo === "doc" && s.path === path) s.cb(snapDoc(path));
+      if (s.tipo === "col" && path.startsWith(s.path + "/") && path.split("/").length === s.path.split("/").length + 1) s.cb(snapCol(s.path));
+    }
+  }
+
+  async function lerDoc(p) {
+    const r = await gh(urlConteudo(CFG.dados, arq(p)) + "?ref=" + BR);
+    if (r.status === 404) { docs.delete(p); return null; }
+    if (!r.ok) throw erro("unavailable", "GitHub " + r.status);
+    const j = await r.json();
+    const data = JSON.parse(b64d(j.content));
+    docs.set(p, { sha: j.sha, data }); porSha.set(j.sha, data);
+    return data;
+  }
+  async function lerColecao(p) {
+    const r = await gh(urlConteudo(CFG.dados, p) + "?ref=" + BR);
+    const pref = p + "/";
+    if (r.status === 404) { for (const k of [...docs.keys()]) if (k.startsWith(pref) && k.split("/").length === p.split("/").length + 1) docs.delete(k); return; }
+    if (!r.ok) throw erro("unavailable", "GitHub " + r.status);
+    const itens = (await r.json()).filter(x => x.type === "file" && x.name.endsWith(".json"));
+    const vistos = new Set();
+    await Promise.all(itens.map(async it => {
+      const id = it.name.slice(0, -5), dp = pref + id; vistos.add(dp);
+      const atual = docs.get(dp);
+      if (atual && atual.sha === it.sha) return;
+      if (porSha.has(it.sha)) { docs.set(dp, { sha: it.sha, data: porSha.get(it.sha) }); return; }
+      await lerDoc(dp);
+    }));
+    for (const k of [...docs.keys()]) if (k.startsWith(pref) && k.split("/").length === p.split("/").length + 1 && !vistos.has(k)) docs.delete(k);
+  }
+  async function atualizaAssinatura(s) {
+    try { if (s.tipo === "doc") await lerDoc(s.path); else await lerColecao(s.path); s.cb(s.tipo === "doc" ? snapDoc(s.path) : snapCol(s.path)); }
+    catch (e) { /* tenta de novo na próxima volta */ }
+  }
+
+  /* consulta a cada 15 s: só busca de novo quando o repositório mudou */
+  let etagHead = null, girando = false;
+  async function volta() {
+    if (girando || !TOKEN || document.hidden) return; girando = true;
+    try {
+      const r = await gh(`${API}/repos/${CFG.owner}/${CFG.dados}/commits/${BR}`, { headers: etagHead ? { "If-None-Match": etagHead } : {} });
+      if (r.status === 200) { etagHead = r.headers.get("ETag"); await Promise.all([...subs].map(atualizaAssinatura)); }
+    } catch {} finally { girando = false; }
+  }
+  setInterval(volta, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) volta(); });
+
+  /* ---------- escrita com fila por documento ---------- */
+  const filas = new Map();
+  function enfileira(p, fn) { const prev = filas.get(p) || Promise.resolve(); const nx = prev.catch(() => {}).then(fn); filas.set(p, nx); return nx; }
+  async function gravar(p, dados, modo) {
+    return enfileira(p, async () => {
+      for (let tentativa = 0; tentativa < 3; tentativa++) {
+        let atual = docs.get(p);
+        if (!atual && tentativa > 0) { await lerDoc(p); atual = docs.get(p); }
+        if (modo === "update" && !atual) { const d = await lerDoc(p); if (d == null) throw erro("invalid_argument", "Documento não existe"); atual = docs.get(p); }
+        const corpo = modo === "update" ? mescla(atual.data, dados) : dados;
+        const r = await gh(urlConteudo(CFG.dados, arq(p)), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `${PESSOAS[QUEM] || "Equipe"}: ${p}`, content: b64e(JSON.stringify(corpo, null, 1)), branch: BR, sha: atual ? atual.sha : undefined }) });
+        if (r.ok) { const j = await r.json(); docs.set(p, { sha: j.content.sha, data: clone(corpo) }); etagHead = null; avisa(p); return; }
+        if (r.status === 409 || r.status === 422) { await lerDoc(p); continue; }
+        throw erro(r.status === 403 ? "resource_exhausted" : "unavailable", "GitHub " + r.status);
+      }
+      throw erro("unavailable", "Conflito ao salvar");
+    });
+  }
+  async function apagar(p) {
+    return enfileira(p, async () => {
+      let atual = docs.get(p); if (!atual) { await lerDoc(p); atual = docs.get(p); } if (!atual) return;
+      const r = await gh(urlConteudo(CFG.dados, arq(p)), { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `${PESSOAS[QUEM] || "Equipe"}: apagou ${p}`, sha: atual.sha, branch: BR }) });
+      if (!r.ok && r.status !== 404) throw erro("unavailable", "GitHub " + r.status);
+      docs.delete(p); etagHead = null; avisa(p);
+    });
+  }
+
+  const db = {
+    doc(path) {
+      return {
+        id: path.split("/").pop(), path,
+        get: async () => { await lerDoc(path); return snapDoc(path); },
+        set: d => gravar(path, clone(d), "set"),
+        update: d => gravar(path, clone(d), "update"),
+        delete: () => apagar(path),
+        onSnapshot(cb, err) { const s = { tipo: "doc", path, cb, err }; subs.add(s); atualizaAssinatura(s); return () => subs.delete(s); },
+        collection: c => db.collection(path + "/" + c),
+      };
+    },
+    collection(path) {
+      return {
+        path,
+        doc: id => db.doc(path + "/" + (id || Math.random().toString(36).slice(2, 12))),
+        add: async d => { const r = db.doc(path + "/" + Math.random().toString(36).slice(2, 12)); await r.set(d); return r; },
+        get: async () => { await lerColecao(path); return snapCol(path); },
+        onSnapshot(cb, err) { const s = { tipo: "col", path, cb, err }; subs.add(s); atualizaAssinatura(s); return () => subs.delete(s); },
+      };
+    },
+  };
+
+  /* ---------- fotos ---------- */
+  // fotos ficam num repositório PRIVADO: cada uma é baixada com o token e mostrada a partir da memória
+  const locais = new Map(), buscando = new Set();
+  const VAZIO = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  async function baixaFoto(id) {
+    if (buscando.has(id) || !TOKEN) return; buscando.add(id);
+    try {
+      const r = await gh(urlConteudo(CFG.fotos, "fotos/" + id) + "?ref=" + BR, { headers: { Accept: "application/vnd.github.raw" } });
+      if (!r.ok) return;
+      const url = URL.createObjectURL(await r.blob()); locais.set(id, url);
+      const marca = "#f=" + id;
+      document.querySelectorAll(`[style*="${CSS.escape(marca)}"]`).forEach(el => { el.style.backgroundImage = `url("${url}")`; });
+      document.querySelectorAll(`img[src$="${CSS.escape(marca)}"]`).forEach(el => { el.src = url; });
+    } catch {} finally { buscando.delete(id); }
+  }
+  window.MAGNUS_BLOB = id => { if (locais.has(id)) return locais.get(id); baixaFoto(id); return VAZIO + "#f=" + id; };
+  const assets = {
+    async upload(blob) {
+      if (blob.size > 20 * 1024 * 1024) throw erro("too_large");
+      const ext = blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg";
+      const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("") + "." + ext;
+      const r = await gh(urlConteudo(CFG.fotos, "fotos/" + id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `${PESSOAS[QUEM] || "Equipe"}: foto`, content: await blobB64(blob), branch: BR }) });
+      if (!r.ok) throw erro(r.status === 422 ? "too_large" : "upstream_error", "GitHub " + r.status);
+      locais.set(id, URL.createObjectURL(blob));
+      return { id, url: window.MAGNUS_BLOB(id), sizeBytes: blob.size, contentType: blob.type };
+    },
+    async delete(id) {
+      const u = urlConteudo(CFG.fotos, "fotos/" + id);
+      const g = await gh(u + "?ref=" + BR); if (!g.ok) return { deleted: false };
+      const { sha } = await g.json();
+      await gh(u, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "apagou foto", sha, branch: BR }) });
+      return { deleted: true };
+    },
+    async list() { return { assets: [], usage: {} }; },
+  };
+
+  /* ---------- quem está usando ---------- */
+  const user = {
+    id: async () => QUEM, me: async () => ({ id: QUEM, name: PESSOAS[QUEM] || QUEM }),
+    can: async () => true, canEdit: async () => true, isOwner: async () => QUEM === "jachson",
+    profiles: async ids => Object.fromEntries(ids.map(i => [i, { name: PESSOAS[i] || i }])),
+  };
+
+  /* ---------- ditado pelo navegador ---------- */
+  function criaDitado() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+    let rec = null; const ev = { p: [], f: [], s: [] };
+    const estado = (state, reason) => ev.s.forEach(f => f({ state, reason }));
+    return {
+      start() {
+        rec = new SR(); rec.lang = "pt-BR"; rec.continuous = true; rec.interimResults = true;
+        rec.onresult = e => { let parcial = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) ev.f.forEach(f => f({ text: t })); else parcial += t; } ev.p.forEach(f => f({ text: parcial })); };
+        rec.onend = () => estado("idle", "stopped"); rec.onerror = e => estado("idle", e.error);
+        rec.start(); estado("listening"); return Promise.resolve();
+      },
+      stop() { try { rec && rec.stop(); } catch {} return Promise.resolve(); },
+      onPartial(f) { ev.p.push(f); }, onFinal(f) { ev.f.push(f); }, onState(f) { ev.s.push(f); },
+    };
+  }
+
+  /* ---------- login com a senha da equipe ---------- */
+  async function abreToken(senha) {
+    const a = CFG.acesso; if (!a) throw new Error("O acesso ainda não foi configurado.");
+    const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+    const chave = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: bin(a.salt), iterations: a.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const claro = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bin(a.iv) }, chave, bin(a.ct));
+    return new TextDecoder().decode(claro);
+  }
+  async function tokenValido(t) {
+    try { const r = await fetch(`${API}/repos/${CFG.owner}/${CFG.dados}`, { cache: "no-store", headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json" } }); return r.ok; } catch { return false; }
+  }
+  function telaLogin(msg) {
+    const app = document.getElementById("app");
+    app.innerHTML = `<form class="card" id="loginForm" style="max-width:440px;margin:24px auto">
+      <div class="titulo-etapa"><span class="eyebrow">Equipe Magnus Paraíso</span><h2>Entrar</h2><p>Digite a senha da equipe. Ela fica guardada neste celular: você só digita uma vez.</p></div>
+      <label class="campo">Quem é você?<select id="loginQuem" required>${Object.entries(PESSOAS).map(([k, v]) => `<option value="${k}" ${QUEM === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label class="campo">Senha da equipe<input type="password" id="loginSenha" autocomplete="current-password" required></label>
+      ${msg ? `<p class="nota" style="color:var(--bad);margin:0">${msg}</p>` : ""}
+      <div class="linha-btn"><button class="btn principal" type="submit" id="loginBtn">Entrar</button></div>
+    </form>`;
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = document.getElementById("loginBtn"); btn.disabled = true; btn.textContent = "Entrando…";
+      try {
+        const t = await abreToken(document.getElementById("loginSenha").value);
+        if (!(await tokenValido(t))) throw new Error("O acesso venceu. Avise o Jachson.");
+        TOKEN = t; QUEM = document.getElementById("loginQuem").value;
+        ls.set("magnus.token", TOKEN); ls.set("magnus.quem", QUEM);
+        app.innerHTML = `<div class="card vazio"><h2>Abrindo as propostas…</h2></div>`;
+        botaoSair(); pronto();
+      } catch (err) {
+        telaLogin(err && err.name === "OperationError" ? "Senha incorreta. Tente de novo." : (err && err.message) || "Não deu para entrar.");
+      }
+    });
+  }
+  function sair(expirou) { ls.set("magnus.token", null); TOKEN = null; if (expirou) { telaLogin("Sua sessão expirou. Entre de novo."); } else location.reload(); }
+  function botaoSair() {
+    if (document.getElementById("sairBtn")) return;
+    const b = document.createElement("button"); b.id = "sairBtn"; b.type = "button"; b.className = "voltar"; b.style.fontSize = ".78rem"; b.style.marginLeft = "8px";
+    b.textContent = (PESSOAS[QUEM] || "") + " · Sair"; b.addEventListener("click", () => sair(false));
+    document.querySelector(".topo .wrap").append(b);
+  }
+  async function inicia() {
+    if (TOKEN && QUEM && (await tokenValido(TOKEN))) { botaoSair(); pronto(); return; }
+    telaLogin();
+  }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", inicia) : inicia();
+
+  const ditado = criaDitado();
+  window.claude = {
+    use: async nome => {
+      if (nome === "db") { await esperaLogin; return db; }
+      if (nome === "assets") { await esperaLogin; return assets; }
+      if (nome === "user") { await esperaLogin; return user; }
+      if (nome === "dictation") return ditado;
+      return null;
+    },
+  };
+})();
+</script>
+</head><body>
+<header class="topo">
+  <div class="wrap">
+    <button class="voltar" id="voltar" type="button" hidden aria-label="Voltar para a lista">←</button>
+    <div><h1 id="tituloTopo">Magnus Paraíso</h1><small id="subTopo">Construtor de propostas</small></div>
+    <div class="esp"></div>
+    <span class="estado" id="estado"></span>
+  </div>
+  <div class="wrap"><nav class="abas" id="abas" hidden role="tablist"></nav></div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="card vazio"><h2>Carregando as propostas…</h2><p>Se demorar, verifique sua conexão.</p></div>
+</main>
+
+<script type="application/json" id="modelo">{"ref":"Hotel Wall Way (jun/2026)","servicos":[{"g":"Mão de obra especializada","itens":[{"d":"Artesãos especialistas em rocha artística (90 dias)","u":"pessoa","q":2,"p":31500},{"d":"Pedreiros (80 dias)","u":"pessoa","q":2,"p":24000},{"d":"Ajudantes / serventes (80 dias)","u":"pessoa","q":3,"p":12000},{"d":"Eletricista (casa de máquinas)","u":"vb","q":1,"p":27000}]},{"g":"Supervisão técnica e criação","itens":[{"d":"Criação do conceito e direção artística (Alexandre Magnus)","u":"vb","q":1,"p":67500},{"d":"Supervisão técnica da obra","u":"vb","q":1,"p":47500},{"d":"Engenheiro civil (acompanhamento e ART)","u":"vb","q":1,"p":null}]},{"g":"Administração geral do projeto","itens":[{"d":"Administração geral do projeto","u":"vb","q":1,"p":15000},{"d":"Tributos","u":"vb","q":1,"p":9500},{"d":"Outros / diversos","u":"vb","q":1,"p":3000}]}],"grupos":[{"g":"Ferragens","itens":[{"d":"Barras de ferro 12.5","u":"un","q":100,"p":75.8},{"d":"Barras de ferro 3/8","u":"un","q":120,"p":48.96},{"d":"Barras de ferro 5/16","u":"un","q":120,"p":33.21},{"d":"Barras de ferro 5.0","u":"un","q":180,"p":14.0},{"d":"Peças de malhas pop 3.000x2.000 malha 15x15 4.2","u":"un","q":140,"p":86.3},{"d":"Peças de malhas pop 3.000x2.000 malha 15x15 3.8","u":"un","q":60,"p":57.5},{"d":"Treliças h12 de 12 metros","u":"un","q":24,"p":103.0},{"d":"Arame recozido pg12","u":"kg","q":30,"p":10.95},{"d":"Arame recozido torcido","u":"kg","q":30,"p":10.6},{"d":"Pregos 18x30","u":"kg","q":8,"p":null},{"d":"Pregos 18x24","u":"kg","q":8,"p":null},{"d":"Arame Recozido pg 14","u":"kg","q":100,"p":null},{"d":"Arame Recozido Torcido","u":"kg","q":50,"p":null},{"d":"Tela de Viveiro","u":"m","q":300,"p":null}]},{"g":"Madeiras e formas","itens":[{"d":"Tábuas de 3000x30 pinos","u":"un","q":30,"p":40.0},{"d":"Tábuas de 3000x25 pinos","u":"un","q":30,"p":28.9},{"d":"Pontaletes de 3000x7x7","u":"un","q":40,"p":24.0},{"d":"Folhas de madeirite 15 mm","u":"un","q":null,"p":null},{"d":"Chapas zincada bitola 28 largura 100 ou 120","u":"m","q":50,"p":72.0}]},{"g":"Hidráulica","itens":[{"d":"Tubo PBS DN 200 mm","u":"un","q":6,"p":895.0},{"d":"Tubo PBS DN 150 mm","u":"un","q":1,"p":630.0},{"d":"Tubo PBS DN 85 mm","u":"un","q":4,"p":380.0},{"d":"Tubo PBS DN 60 mm","u":"un","q":null,"p":188},{"d":"Tubo PBS DN 50 mm","u":"un","q":null,"p":108},{"d":"Tubo PBS DN 25 mm","u":"un","q":10,"p":32.0},{"d":"Curva longa PBS DN 200 x 90","u":"un","q":6,"p":395.0},{"d":"Curva longa PBS DN 200 x 45","u":"un","q":3,"p":395.0},{"d":"Redução 200 x 150","u":"un","q":1,"p":695.0},{"d":"Flange PBS ANSI DN 200","u":"un","q":3,"p":1280.0},{"d":"Flange PBS ANSI DN 150","u":"un","q":1,"p":655.0},{"d":"Te PBS DN 85","u":"un","q":6,"p":98.0},{"d":"Curva PBS longa 85 x 90","u":"un","q":null,"p":99},{"d":"Curva PBS longa 60 x 90","u":"un","q":null,"p":41},{"d":"Curva PBS longa 60 x 45","u":"un","q":null,"p":41},{"d":"Curva PBS longa 50 x 90","u":"un","q":20,"p":37.0},{"d":"Curva PBS longa 50 x 45","u":"un","q":10,"p":37.0},{"d":"Curva PBS longa 25 x 90","u":"un","q":40,"p":6.3},{"d":"Te PBS DN 60","u":"un","q":null,"p":39},{"d":"Te PBS DN 50","u":"un","q":null,"p":29},{"d":"Joelho PBS 50 x 90","u":"un","q":40,"p":8.4},{"d":"Redução PBS 60 x 50","u":"un","q":null,"p":12.9},{"d":"Redução PBS 85 x60","u":"un","q":8,"p":28.0},{"d":"Registro alavanca borboleta de 8\"","u":"un","q":1,"p":2380.0},{"d":"Registro PBS 85","u":"un","q":2,"p":330.0},{"d":"Registro PBS 60","u":"un","q":null,"p":121},{"d":"Registro PBS 50","u":"un","q":12,"p":42.0},{"d":"Adesivo de 850 ml extra forte","u":"un","q":4,"p":98.0},{"d":"Lixo de ferro 60","u":"un","q":null,"p":6}]},{"g":"Máquinas e equipamentos","itens":[{"d":"Retro Escavadeira com acompanhamento do engenheiro","u":"h","q":24,"p":280.0},{"d":"Compressor Jato direto","u":"un","q":null,"p":null},{"d":"Lona Preta","u":"m","q":null,"p":null},{"d":"Betoneira - Aluguel diárias","u":"mês","q":4,"p":450.0},{"d":"Bomba de 50 litros","u":"un","q":null,"p":null}]},{"g":"Elétrica, iluminação e bombas","itens":[{"d":"Quadro de comando para bombas, filtros e iluminação subaquática e externa","u":"un","q":1,"p":76000.0},{"d":"Pontos de iluminação externa e subaquática","u":"un","q":40,"p":550.0},{"d":"Conjuntos bombas - filtros 5.000","u":"un","q":null,"p":null},{"d":"LEDs Caixa de Passagem","u":"un","q":18,"p":170.0},{"d":"Caixa Especial para Fonte","u":"un","q":1,"p":170.0},{"d":"Ralos e Bocais","u":"un","q":null,"p":null},{"d":"Bomba 15 CV","u":"un","q":1,"p":29000.0}]},{"g":"Pintura e impermeabilização","itens":[{"d":"Latas de tinta piso Novacor 18 Litros","u":"un","q":8,"p":280.0},{"d":"Lata de Neutrol base Água 18 litros","u":"un","q":3,"p":280.0},{"d":"Impermeabilizante","u":"kg","q":200,"p":28.6},{"d":"Lixa","u":"un","q":null,"p":null},{"d":"Rolo","u":"un","q":null,"p":null},{"d":"Pincel","u":"un","q":null,"p":null},{"d":"Solvente","u":"un","q":null,"p":null}]},{"g":"Alvenaria e estrutura das rochas","itens":[{"d":"Cimento","u":"un","q":300,"p":110.0},{"d":"Areia lavada média","u":"m³","q":20,"p":110.0},{"d":"Brita","u":"m³","q":20,"p":140.0},{"d":"Cimento branco especial","u":"un","q":20,"p":162.0},{"d":"Brita zero","u":"m³","q":null,"p":null},{"d":"Blocos de Isopor reciclado 1.000 x 500 x 500","u":"un","q":300,"p":70.0},{"d":"Pontaletes de Pinos 3.000x 7 x 7","u":"un","q":80,"p":null},{"d":"Concreto usinado","u":"m³","q":60,"p":520.0}]},{"g":"Paisagismo e jardinagem","itens":[{"d":"Plantas Diversas","u":"un","q":1,"p":40000.0},{"d":"Areia branca Especial","u":"t","q":null,"p":null},{"d":"Grama Esmeralda","u":"m²","q":null,"p":null}]}],"mdo":{"dias":90,"parcelas":[35,35,30],"inclui":"Criação do conceito e direção artística de Alexandre Magnus; supervisão técnica; artesãos em rocha artística; pedreiros e ajudantes; eletricista da casa de máquinas; engenheiro civil (ART); administração da obra."},"obs":""}</script>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const REF = JSON.parse($("#modelo").textContent);
+const ETAPAS = [
+  { id: "cliente", nome: "Cliente" },
+  { id: "visao", nome: "Visão do Alexandre" },
+  { id: "imagens", nome: "Imagens" },
+  { id: "ficha", nome: "Ficha técnica" },
+  { id: "orcamento", nome: "Orçamento" },
+  { id: "revisao", nome: "Revisão e envio" },
+];
+const TIPOS_IMG = [
+  ["antes", "Antes (local hoje)"], ["conceito", "Conceito / render"], ["noite", "Noite"],
+  ["tecnico", "Projeto técnico"], ["obra", "Obra real (portfólio)"],
+];
+const ELEMENTOS = ["Cascata", "Piscina praia", "Bar molhado", "Quiosque de sapê", "Mirante", "Rio lento", "Lago", "Deck", "Iluminação cênica", "Spa / hidro", "Paisagismo tropical", "Gruta"];
+const PAPEIS = [
+  { id: "alexandre", nome: "Alexandre Magnus", oque: "Conceito, visão e imagens" },
+  { id: "engenheiro", nome: "Engenheiro", oque: "Ficha técnica, estrutura e quantitativos" },
+  { id: "arquiteto", nome: "Arquiteto", oque: "Implantação, paisagismo e escala" },
+  { id: "hilton", nome: "Hilton (orçamento)", oque: "Quantidades e valores de referência" },
+];
+const STATUS = { rascunho: "Rascunho", revisao: "Em revisão", pronta: "Pronta para apresentação", publicada: "Apresentação publicada" };
+
+const brl = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const brl0 = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const agora = () => new Date().toISOString();
+const dataBR = iso => { try { return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }); } catch { return ""; } };
+const num = v => { if (typeof v === "number") return isFinite(v) ? v : null; if (v === null || v === undefined) return null; const n = parseFloat(String(v).replace(/\./g, "").replace(",", ".")); return isFinite(n) ? n : null; };
+const numIn = v => (v === null || v === undefined || v === "") ? "" : String(v).replace(".", ",");
+const slug = s => (s || "proposta").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "proposta";
+const novoId = nome => slug(nome) + "-" + Math.random().toString(36).slice(2, 6);
+const blobUrl = id => (window.MAGNUS_BLOB ? window.MAGNUS_BLOB(id) : "/_blob/" + id);
+
+let toastT;
+function toast(msg, acao, fn) {
+  let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = msg;
+  if (acao && fn) { const b = document.createElement("button"); b.type = "button"; b.textContent = acao; b.className = "toast-btn"; b.onclick = () => { fn(); t.remove(); }; t.append(" ", b); }
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), acao ? 6000 : 3200);
+}
+
+/* ---------------- estado ---------------- */
+const S = {
+  db: null, assets: null, sample: null, user: null, dict: null, uid: null,
+  podeEscrever: true, propostas: [], carregado: false,
+  id: null, etapa: "cliente", doc: null, imagens: [], partes: {}, assin: {},
+  subs: [], filtroImg: "todas", fila: [],
+};
+const estado = $("#estado");
+function marcaEstado(tipo, txt) { estado.className = "estado " + tipo; estado.textContent = txt; }
+
+/* ---------------- gravação: uma escrita por vez por documento, agrupando digitação ---------------- */
+const gravadores = new Map();
+function salvar(path, dados, modo = "update", espera = 700) {
+  let g = gravadores.get(path);
+  if (!g) { g = { pend: null, modo, timer: null, ocupado: false }; gravadores.set(path, g); }
+  g.pend = modo === "set" ? dados : Object.assign(g.pend || {}, dados);
+  g.modo = modo === "set" ? "set" : (g.modo === "set" ? "set" : "update");
+  clearTimeout(g.timer);
+  marcaEstado("salvando", "Salvando…");
+  g.timer = setTimeout(() => descarrega(path), espera);
+}
+async function descarrega(path) {
+  const g = gravadores.get(path); if (!g || g.ocupado || !g.pend) return;
+  const dados = g.pend, modo = g.modo; g.pend = null; g.modo = "update"; g.ocupado = true;
+  try {
+    const ref = S.db.doc(path);
+    if (modo === "set") await ref.set(dados); else await ref.update(dados);
+    marcaEstado("salvo", "✓ Salvo");
+  } catch (e) {
+    if (e && e.code === "invalid_argument" && modo === "update") {
+      try { await S.db.doc(path).set(dados); marcaEstado("salvo", "✓ Salvo"); } catch (e2) { falhaGravar(e2); }
+    } else falhaGravar(e);
+  } finally {
+    g.ocupado = false;
+    if (g.pend) descarrega(path);
+  }
+}
+function falhaGravar(e) {
+  const c = e && e.code;
+  if (c === "quota_exceeded") toast("O espaço do banco encheu. Apague propostas antigas.");
+  else if (c === "invalid_argument") { S.podeEscrever = false; toast("Você só pode ver as propostas. Peça acesso de editor ao Jachson."); }
+  else toast("Não deu para salvar agora. Tente de novo em instantes.");
+  marcaEstado("erro", "Não salvo");
+}
+function tocaProposta() { if (S.id) salvar("propostas/" + S.id, { atualizadoEm: agora() }, "update", 1500); }
+
+/* ---------------- inicialização ---------------- */
+const prazo = (p, ms, v = null) => Promise.race([Promise.resolve(p).catch(() => v), new Promise(r => setTimeout(() => r(v), ms))]);
+async function iniciar() {
+  const c = window.claude;
+  if (!c || !c.use) { semBanco(); return; }
+  const WEB = !!window.MAGNUS_WEB;
+  const espera = WEB ? 0 : setTimeout(() => { if (!S.db) $("#app").innerHTML = `<div class="card vazio"><h2>Conectando ao Claude…</h2><p>Está demorando mais que o normal. Confira se você entrou na sua conta do Claude neste navegador.</p></div>`; }, 6000);
+  const db = WEB ? await c.use("db") : await prazo(c.use("db"), 15000);
+  clearTimeout(espera);
+  S.db = db;
+  if (!db) { semBanco(); return; }
+  addEventListener("hashchange", rota);
+  rota();
+  // os demais recursos chegam em segundo plano, sem travar a tela
+  prazo(c.use("assets"), 12000).then(a => { S.assets = a; if (S.etapa === "imagens" && S.id) renderEtapa(); });
+  prazo(c.use("sample"), 12000).then(a => { S.sample = a; if (S.etapa === "revisao" && S.id) renderEtapa(); });
+  prazo(c.use("dictation"), 12000).then(a => { S.dict = a; try { ligaDitado(); } catch {} if (S.etapa === "visao" && S.id && !editandoAgora()) renderEtapa(); });
+  prazo(c.use("user"), 12000).then(async u => {
+    S.user = u; if (!u) return;
+    S.uid = await prazo(u.id(), 8000);
+    const w = await prazo(u.can("data.write"), 8000);
+    if (w === false) { S.podeEscrever = false; if (!S.id) renderLista(); }
+  });
+  const timer = setTimeout(() => { if (!S.carregado) { marcaEstado("erro", "Sem conexão"); if (!S.id) renderLista(); } }, 10000);
+  db.collection("propostas").onSnapshot(snap => {
+    S.carregado = true; clearTimeout(timer); if (estado.textContent.startsWith("Sem conexão")) marcaEstado("", "");
+    S.propostas = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.atualizadoEm || "").localeCompare(String(a.atualizadoEm || "")));
+    if (!S.id) renderLista();
+    else if (S.etapa === "revisao") { const p = S.propostas.find(x => x.id === S.id); if (p) { S.doc = p; } }
+  }, err => { clearTimeout(timer); marcaEstado("erro", "Banco indisponível"); S.erroBanco = true; if (!S.id) renderLista(); });
+}
+function semBanco() {
+  $("#app").innerHTML = `<div class="card vazio"><h2>Entre na sua conta do Claude</h2><p>Este app guarda as propostas no Claude.ai. Abra o link num navegador em que você já entrou no claude.ai, com o mesmo e-mail que recebeu o convite.</p></div>`;
+}
+window.addEventListener("error", e => { const a = $("#app"); if (a && /Carregando|Conectando/.test(a.textContent)) a.innerHTML = `<div class="card vazio"><h2>Algo deu errado ao abrir</h2><p>Mande um print desta tela para o Jachson.</p><p class="nota">${esc(e.message || "")}</p></div>`; });
+
+/* ---------------- rotas ---------------- */
+function rota() {
+  const h = location.hash.slice(1);
+  if (h.startsWith("p-") && h.length > 2) abrir(h.slice(2)); else fechar();
+}
+function fechar() {
+  S.subs.forEach(u => u()); S.subs = []; S.id = null; S.doc = null; S.imagens = []; S.partes = {}; S.assin = {};
+  $("#voltar").hidden = true; $("#abas").hidden = true;
+  $("#tituloTopo").textContent = "Magnus Paraíso"; $("#subTopo").textContent = "Construtor de propostas";
+  renderLista();
+}
+function abrir(id) {
+  if (S.id === id) return;
+  S.subs.forEach(u => u()); S.subs = [];
+  Object.assign(S, { id, doc: null, imagens: [], partes: {}, assin: {}, etapa: "cliente" });
+  $("#voltar").hidden = false; $("#abas").hidden = false;
+  const base = "propostas/" + id;
+  let primeiro = true;
+  S.subs.push(S.db.doc(base).onSnapshot(d => {
+    S.doc = d.exists ? d.data() : null;
+    $("#tituloTopo").textContent = (S.doc && S.doc.cliente && S.doc.cliente.nome) || "Nova proposta";
+    $("#subTopo").textContent = S.doc ? (STATUS[S.doc.status] || "Rascunho") : "";
+    if (primeiro || !editandoAgora()) { primeiro = false; renderEtapa(); }
+    renderAbas();
+  }));
+  S.subs.push(S.db.collection(base + "/imagens").onSnapshot(s => {
+    S.imagens = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+    renderAbas(); if (S.etapa === "imagens" && !editandoAgora()) renderImagensGrade(); if (S.etapa === "revisao" && !editandoAgora()) renderEtapa();
+  }));
+  S.subs.push(S.db.collection(base + "/partes").onSnapshot(s => {
+    s.docs.forEach(d => S.partes[d.id] = d.data());
+    renderAbas(); if (!editandoAgora() && ["ficha", "orcamento", "revisao"].includes(S.etapa)) renderEtapa();
+  }));
+  S.subs.push(S.db.collection(base + "/assinaturas").onSnapshot(s => {
+    S.assin = {}; s.docs.forEach(d => S.assin[d.id] = d.data());
+    renderAbas(); if (S.etapa === "revisao") renderEtapa();
+  }));
+}
+function editandoAgora() { const a = document.activeElement; return a && a.closest && a.closest("#app") && ["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName); }
+$("#voltar").addEventListener("click", () => { location.hash = ""; });
+
+/* ---------------- lista ---------------- */
+function renderLista() {
+  const app = $("#app");
+  const podeCriar = S.podeEscrever;
+  const itens = S.propostas.map(p => {
+    const c = p.cliente || {};
+    const capa = p.capa ? `style="background-image:url('${blobUrl(esc(p.capa))}')"` : "";
+    return `<button class="prop" type="button" data-id="${esc(p.id)}"><span class="capa" ${capa}></span><span class="info"><b>${esc(c.nome || "Sem nome")}</b><span>${esc([c.cidade, c.uf].filter(Boolean).join(" · ") || "Cidade não informada")} · atualizada ${esc(dataBR(p.atualizadoEm))}</span></span><span class="pill ${esc(p.status || "rascunho")}">${esc(STATUS[p.status] || "Rascunho")}</span></button>`;
+  }).join("");
+  app.innerHTML = `
+    <div class="pilha">
+      <div class="titulo-etapa"><span class="eyebrow">Equipe Magnus Paraíso</span><h2>Propostas em construção</h2>
+        <p>Tudo o que vocês escrevem aqui é salvo na hora e aparece para toda a equipe.</p></div>
+      <div class="card"><span class="eyebrow">Como usar</span>
+        <ul class="check">
+          <li><span class="mark ok">1</span><span>Crie a proposta com o nome do cliente.</span></li>
+          <li><span class="mark ok">2</span><span>Siga as abas de cima, da esquerda para a direita. Cada um preenche a sua parte: o Alexandre, a visão e as fotos; o Hilton, o orçamento.</span></li>
+          <li><span class="mark ok">3</span><span>Na última aba, cada um toca em “Aprovar” e depois em “Enviar para a apresentação”.</span></li>
+        </ul></div>
+      ${podeCriar ? `<form class="card" id="formNova"><label class="campo">Nome do cliente ou empreendimento<input type="text" id="novoNome" placeholder="Ex.: Hotel Fazenda Pouso Alegre" autocomplete="off" required></label><div class="linha-btn"><button class="btn principal" type="submit">Criar proposta</button></div></form>` : ""}
+      ${!S.carregado ? `<div class="card vazio"><p>${S.erroBanco ? "Não deu para ler as propostas agora. Atualize a página daqui a pouco." : "Buscando as propostas da equipe…"}</p></div>` : ""}
+      ${S.carregado && !S.propostas.length ? `<div class="card vazio"><h2>Nenhuma proposta ainda</h2><p>Crie a primeira acima. Ela aparece aqui para toda a equipe, com o andamento de cada etapa.</p></div>` : ""}
+      <div class="pilha" id="lista">${itens}</div>
+    </div>`;
+  const f = $("#formNova");
+  if (f) f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const nome = $("#novoNome").value.trim(); if (!nome) return;
+    const id = novoId(nome);
+    try {
+      await S.db.doc("propostas/" + id).set({ cliente: { nome }, conceito: {}, status: "rascunho", criadoEm: agora(), atualizadoEm: agora(), criadoPor: S.uid || null });
+      location.hash = "p-" + id;
+    } catch (err) { falhaGravar(err); }
+  });
+  $("#lista").addEventListener("click", e => { const b = e.target.closest(".prop"); if (b) location.hash = "p-" + b.dataset.id; });
+}
+
+/* ---------------- completude ---------------- */
+function checagens() {
+  const d = S.doc || {}, c = d.cliente || {}, k = d.conceito || {}, f = S.partes.ficha || {}, o = S.partes.orcamento || {};
+  const n = t => S.imagens.filter(i => i.tipo === t).length;
+  const itensQ = [...(o.grupos || []), ...(o.servicos || [])].flatMap(g => g.itens || []).filter(i => num(i.q) > 0);
+  const semPreco = itensQ.filter(i => !(num(i.p) > 0)).length;
+  return {
+    cliente: [
+      [!!c.nome, "Nome do cliente"], [!!c.contato, "Pessoa de contato"], [!!c.telefone, "Telefone"], [!!c.cidade, "Cidade"],
+    ],
+    visao: [
+      [(k.visao || "").length >= 200, "Visão do Alexandre com pelo menos 200 caracteres"],
+      [!!k.titulo, "Nome do conceito"], [(k.elementos || []).length > 0, "Elementos do projeto marcados"],
+    ],
+    imagens: [
+      [n("antes") >= 1, "Pelo menos 1 foto do antes"], [n("conceito") >= 3, "Pelo menos 3 imagens do conceito"],
+      [n("noite") >= 1, "Pelo menos 1 imagem noturna", true], [n("tecnico") >= 1, "Prancha técnica", true],
+    ],
+    ficha: [
+      [num(f.cascata_altura) > 0, "Altura da cascata"], [num(f.piscina_area) > 0, "Área da piscina"], [num(f.prazo_dias) > 0, "Prazo da obra"],
+      [num(f.pontos_luz) > 0, "Pontos de luz", true],
+    ],
+    orcamento: [
+      [!!S.partes.orcamento, "Orçamento iniciado"], [itensQ.length > 0, "Materiais com quantidade"],
+      [somaLista((normalizaOrc(o)).servicos) > 0, "Serviços com valor (mão de obra, supervisão e criação, administração)"],
+      [semPreco === 0, semPreco ? `${semPreco} item(ns) com quantidade e sem valor de referência` : "Todos os itens com valor de referência", true],
+    ],
+    revisao: PAPEIS.map(p => [!!(S.assin[p.id] && S.assin[p.id].ok), "Aprovação: " + p.nome]),
+  };
+}
+function etapaOk(id) { const ch = checagens()[id] || []; return ch.every(([ok, , opc]) => ok || opc); }
+
+function renderAbas() {
+  if (!S.id) return;
+  $("#abas").innerHTML = ETAPAS.map(e => `<button class="aba" role="tab" type="button" data-e="${e.id}" aria-selected="${S.etapa === e.id}"><span class="ponto ${etapaOk(e.id) ? "ok" : ""}"></span>${e.nome}</button>`).join("");
+}
+$("#abas").addEventListener("click", e => {
+  const b = e.target.closest(".aba"); if (!b) return;
+  S.etapa = b.dataset.e; renderAbas(); renderEtapa(); window.scrollTo({ top: 0 });
+  b.scrollIntoView({ inline: "center", block: "nearest" });
+});
+
+/* ---------------- etapas ---------------- */
+function renderEtapa() {
+  if (!S.id) return;
+  const app = $("#app");
+  if (!S.doc) { app.innerHTML = `<div class="card vazio"><h2>Abrindo a proposta…</h2><p>Se não abrir, ela pode ter sido apagada. Volte para a lista.</p></div>`; return; }
+  ({ cliente: etCliente, visao: etVisao, imagens: etImagens, ficha: etFicha, orcamento: etOrcamento, revisao: etRevisao })[S.etapa](app);
+  if (!S.podeEscrever) app.querySelectorAll("input,textarea,select,button.salva").forEach(el => el.disabled = true);
+}
+function cab(eyebrow, titulo, texto) { return `<div class="titulo-etapa"><span class="eyebrow">${eyebrow}</span><h2>${titulo}</h2><p>${texto}</p></div>`; }
+function proxima() { const i = ETAPAS.findIndex(e => e.id === S.etapa); return ETAPAS[i + 1]; }
+function rodapeEtapa() { const p = proxima(); return p ? `<div class="linha-btn"><button class="btn principal" type="button" data-ir="${p.id}">Próxima: ${p.nome} →</button></div>` : ""; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) { S.etapa = b.dataset.ir; renderAbas(); renderEtapa(); window.scrollTo({ top: 0 }); } });
+
+function liga(app, path, raiz) {
+  app.querySelectorAll("[data-c]").forEach(el => {
+    const ev = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(ev, () => {
+      const chave = el.dataset.c, v = el.type === "number" ? (el.value === "" ? null : Number(el.value)) : el.value;
+      salvar(path, raiz ? { [raiz]: { [chave]: v } } : { [chave]: v });
+      if (raiz) { S.doc[raiz] = Object.assign({}, S.doc[raiz], { [chave]: v }); }
+      if (path.startsWith("propostas/" + S.id + "/")) tocaProposta();
+      renderAbas();
+    });
+  });
+}
+
+function etCliente(app) {
+  const c = S.doc.cliente || {};
+  const tipos = ["Hotel / pousada", "Hotel fazenda", "Clube", "Parque aquático", "Residência", "Condomínio", "Pesque e pague", "Outro"];
+  app.innerHTML = `<div class="pilha">${cab("Etapa 1", "Dados do cliente", "Quem é o cliente e onde fica o projeto. O nome aparece na capa da apresentação.")}
+    <div class="card">
+      <label class="campo">Cliente ou empreendimento<input type="text" data-c="nome" value="${esc(c.nome)}" autocomplete="off"></label>
+      <div class="duas">
+        <label class="campo">Pessoa de contato<span class="ajuda">Como vai na carta: “Sr. Waldemar Miguel”</span><input type="text" data-c="contato" value="${esc(c.contato)}"></label>
+        <label class="campo">Telefone / WhatsApp<input type="tel" inputmode="tel" data-c="telefone" value="${esc(c.telefone)}" placeholder="(35) 99999-9999"></label>
+      </div>
+      <div class="tres">
+        <label class="campo">Cidade<input type="text" data-c="cidade" value="${esc(c.cidade)}"></label>
+        <label class="campo">UF<input type="text" data-c="uf" maxlength="2" value="${esc(c.uf)}" style="text-transform:uppercase"></label>
+        <label class="campo">Tipo<select data-c="tipo"><option value="">Escolha</option>${tipos.map(t => `<option ${c.tipo === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      </div>
+      <div class="duas">
+        <label class="campo">Data da visita técnica<input type="date" data-c="visita" value="${esc(c.visita)}"></label>
+        <label class="campo">Validade da proposta (dias)<input type="number" inputmode="numeric" data-c="validade" value="${esc(c.validade ?? 15)}"></label>
+      </div>
+      <label class="campo">Observações sobre o cliente<span class="ajuda">Só para a equipe: momento do negócio, objeções, o que ele mais quer.</span><textarea data-c="observacoes" style="min-height:90px">${esc(c.observacoes)}</textarea></label>
+    </div>${rodapeEtapa()}</div>`;
+  liga(app, "propostas/" + S.id, "cliente");
+}
+
+function etVisao(app) {
+  const k = S.doc.conceito || {};
+  const els = new Set(k.elementos || []);
+  const temDit = !!S.dict;
+  app.innerHTML = `<div class="pilha">${cab("Etapa 2 · Alexandre", "A visão do artista", "O que você enxergou nesse lugar. Escreva ou dite do jeito que fala com o cliente; a equipe lapida o texto para a apresentação.")}
+    <div class="card">
+      <label class="campo">Nome do conceito<span class="ajuda">A frase que vende. Ex.: “A praia de Poços de Caldas”.</span><input type="text" data-c="titulo" value="${esc(k.titulo)}"></label>
+      <label class="campo">O que você viu no local<span class="ajuda">O antes, o que imaginou, como o hóspede vai viver o espaço, o que muda no negócio.</span><textarea id="visao" data-c="visao" style="min-height:220px">${esc(k.visao)}</textarea></label>
+      <div class="linha-btn">${temDit ? `<button class="btn ouro salva" type="button" id="ditar">🎙 Ditar</button>` : ""}<span class="nota" id="contador">${(k.visao || "").length} caracteres</span></div>
+      <p class="nota" id="ditadoAoVivo" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <span class="campo" style="font-weight:700;font-size:.84rem">Elementos do projeto</span>
+      <div class="chips" id="elementos">${ELEMENTOS.map(e => `<button type="button" class="chip salva" aria-pressed="${els.has(e)}">${e}</button>`).join("")}</div>
+      <label class="campo">Benefícios para o negócio do cliente<span class="ajuda">Mais clientes, ticket maior, day use, eventos… do jeito deste cliente.</span><textarea data-c="beneficios" style="min-height:100px">${esc(k.beneficios)}</textarea></label>
+    </div>${rodapeEtapa()}</div>`;
+  liga(app, "propostas/" + S.id, "conceito");
+  const ta = $("#visao"), cont = $("#contador");
+  ta.addEventListener("input", () => cont.textContent = ta.value.length + " caracteres");
+  $("#elementos").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b || !S.podeEscrever) return;
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    const lista = [...$("#elementos").querySelectorAll('[aria-pressed="true"]')].map(x => x.textContent);
+    S.doc.conceito = Object.assign({}, S.doc.conceito, { elementos: lista });
+    salvar("propostas/" + S.id, { conceito: { elementos: lista } }); renderAbas();
+  });
+  const bd = $("#ditar");
+  if (bd) {
+    bd.textContent = ouvindo ? "■ Parar" : "🎙 Ditar";
+    bd.addEventListener("click", () => {
+      if (ouvindo) { S.dict.stop().catch(() => {}); return; }
+      S.dict.start().catch(e => { if (e && e.code === "not_granted") { bd.hidden = true; toast("Ditado não permitido. Pode digitar normalmente."); } });
+    });
+  }
+}
+let ouvindo = false;
+function ligaDitado() {
+  if (!S.dict) return;
+  S.dict.onPartial?.(({ text }) => { const v = $("#ditadoAoVivo"); if (v) v.textContent = text; });
+  S.dict.onFinal?.(({ text }) => {
+    if (!text) return; const t = $("#visao"); if (!t) return;
+    t.value = (t.value ? t.value.replace(/\s*$/, " ") : "") + text.trim();
+    t.dispatchEvent(new Event("input")); const v = $("#ditadoAoVivo"); if (v) v.textContent = "";
+  });
+  S.dict.onState?.(({ state }) => { ouvindo = state === "listening"; const b = $("#ditar"); if (b) b.textContent = ouvindo ? "■ Parar" : "🎙 Ditar"; });
+}
+
+/* ---------- imagens ---------- */
+function etImagens(app) {
+  const pode = !!S.assets && S.podeEscrever;
+  app.innerHTML = `<div class="pilha">${cab("Etapa 3 · Alexandre", "Fotos e imagens", "Suba quantas quiser direto do celular: fotos do local hoje, renders do conceito, imagens noturnas e a prancha técnica. Depois marque o tipo de cada uma.")}
+    ${pode ? `<label class="solta" id="solta"><b>Toque para escolher fotos</b><span class="nota">ou arraste para cá · JPG, PNG ou WebP · as fotos são reduzidas para 2560 px antes de subir</span><input type="file" id="arquivos" accept="image/jpeg,image/png,image/webp" multiple hidden></label>`
+      : `<div class="aviso-geral">Para subir fotos você precisa de acesso de <b>editor</b> neste app. Peça ao Jachson.</div>`}
+    <div class="fila" id="fila"></div>
+    <div class="filtros" id="filtros"></div>
+    <div class="grade" id="grade"></div>
+    ${rodapeEtapa()}</div>`;
+  renderImagensGrade();
+  if (!pode) return;
+  const inp = $("#arquivos"), solta = $("#solta");
+  inp.addEventListener("change", () => { enfileirar([...inp.files]); inp.value = ""; });
+  ["dragenter", "dragover"].forEach(t => solta.addEventListener(t, e => { e.preventDefault(); solta.classList.add("sobre"); }));
+  ["dragleave", "drop"].forEach(t => solta.addEventListener(t, e => { e.preventDefault(); solta.classList.remove("sobre"); }));
+  solta.addEventListener("drop", e => enfileirar([...e.dataTransfer.files].filter(f => f.type.startsWith("image/"))));
+  renderFila();
+}
+function renderImagensGrade() {
+  const grade = $("#grade"); if (!grade) return;
+  const cont = t => S.imagens.filter(i => t === "todas" || i.tipo === t).length;
+  $("#filtros").innerHTML = [["todas", "Todas"], ...TIPOS_IMG].map(([v, n]) => `<button type="button" class="chip" data-f="${v}" aria-pressed="${S.filtroImg === v}">${n.split(" (")[0]} · ${cont(v)}</button>`).join("");
+  $("#filtros").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { S.filtroImg = b.dataset.f; renderImagensGrade(); } };
+  const lista = S.imagens.filter(i => S.filtroImg === "todas" || i.tipo === S.filtroImg);
+  if (!lista.length) { grade.innerHTML = `<div class="nota" style="grid-column:1/-1">${S.imagens.length ? "Nenhuma imagem deste tipo." : "Nenhuma imagem ainda. As fotos que você subir aparecem aqui para toda a equipe."}</div>`; return; }
+  grade.innerHTML = lista.map(i => `<div class="foto" data-id="${esc(i.id)}">
+    <div class="img" style="background-image:url('${blobUrl(esc(i.asset))}')"><span class="tag ${esc(i.tipo)}">${esc((TIPOS_IMG.find(t => t[0] === i.tipo) || ["", "?"])[1].split(" (")[0])}</span></div>
+    <div class="corpo">
+      <select class="salva" data-k="tipo" aria-label="Tipo da imagem">${TIPOS_IMG.map(([v, n]) => `<option value="${v}" ${i.tipo === v ? "selected" : ""}>${n}</option>`).join("")}</select>
+      <input class="salva" type="text" data-k="legenda" placeholder="Legenda (opcional)" value="${esc(i.legenda)}" aria-label="Legenda">
+      <div class="acoes"><button type="button" class="salva" data-m="-1" aria-label="Mover para antes">↑</button><button type="button" class="salva" data-m="1" aria-label="Mover para depois">↓</button><button type="button" class="salva" data-capa aria-label="Usar como capa">${S.doc && S.doc.capa === i.asset ? "★" : "☆"}</button><button type="button" class="salva" data-del aria-label="Apagar">🗑</button></div>
+      <div class="confirmar" hidden>Apagar esta foto? <button type="button" class="btn perigo pequeno" data-sim>Apagar</button><button type="button" class="btn pequeno" data-nao>Manter</button></div>
+    </div></div>`).join("");
+  if (!S.podeEscrever) grade.querySelectorAll(".salva").forEach(el => el.disabled = true);
+  grade.oninput = grade.onchange = e => {
+    const el = e.target.closest("[data-k]"); if (!el) return;
+    const id = el.closest(".foto").dataset.id;
+    salvar(`propostas/${S.id}/imagens/${id}`, { [el.dataset.k]: el.value }); tocaProposta();
+    if (el.dataset.k === "tipo") { const im = S.imagens.find(x => x.id === id); if (im) im.tipo = el.value; renderAbas(); }
+  };
+  grade.onclick = async e => {
+    const card = e.target.closest(".foto"); if (!card) return; const id = card.dataset.id;
+    const im = S.imagens.find(x => x.id === id);
+    if (e.target.closest("[data-m]")) {
+      const dir = Number(e.target.closest("[data-m]").dataset.m), idx = S.imagens.findIndex(x => x.id === id), viz = S.imagens[idx + dir];
+      if (!viz) return;
+      const a = im.ordem || 0, b = viz.ordem || 0;
+      salvar(`propostas/${S.id}/imagens/${id}`, { ordem: b === a ? b + dir : b }, "update", 0);
+      salvar(`propostas/${S.id}/imagens/${viz.id}`, { ordem: a }, "update", 0);
+    } else if (e.target.closest("[data-capa]")) {
+      salvar("propostas/" + S.id, { capa: im.asset }, "update", 0); S.doc.capa = im.asset; renderImagensGrade(); toast("Capa da proposta definida.");
+    } else if (e.target.closest("[data-del]")) {
+      card.querySelector(".confirmar").hidden = false;
+    } else if (e.target.closest("[data-nao]")) {
+      card.querySelector(".confirmar").hidden = true;
+    } else if (e.target.closest("[data-sim]")) {
+      try {
+        await S.db.doc(`propostas/${S.id}/imagens/${id}`).delete();
+        if (S.assets) S.assets.delete(im.asset).catch(() => {});
+        toast("Foto apagada.");
+      } catch (err) { falhaGravar(err); }
+    }
+  };
+}
+async function reduzir(file) {
+  if (file.type === "image/gif") return { blob: file, w: 0, h: 0 };
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const max = 2560, s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+    if (s === 1 && file.size < 4e6 && file.type !== "image/png") { bmp.close?.(); return { blob: file, w, h }; }
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    cv.getContext("2d").drawImage(bmp, 0, 0, w, h); bmp.close?.();
+    const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.86));
+    return { blob: blob || file, w, h };
+  } catch { return { blob: file, w: 0, h: 0 }; }
+}
+function palpiteTipo(nome) {
+  const n = (nome || "").toLowerCase();
+  if (/antes|atual|hoje|terreno|local/.test(n)) return "antes";
+  if (/noite|noturn|night/.test(n)) return "noite";
+  if (/planta|prancha|corte|tecnic|projeto/.test(n)) return "tecnico";
+  if (/obra|real|entreg/.test(n)) return "obra";
+  if (/^(img|dsc|photo|whatsapp)/.test(n)) return "antes";
+  return "conceito";
+}
+let enviando = false;
+function enfileirar(files) {
+  if (!files.length) return;
+  files.forEach(f => S.fila.push({ f, estado: "na fila", id: Math.random().toString(36).slice(2) }));
+  renderFila(); processarFila();
+}
+function renderFila() {
+  const el = $("#fila"); if (!el) return;
+  const vis = S.fila.filter(x => x.estado !== "pronta");
+  el.innerHTML = vis.map(x => `<div><span>${esc(x.f.name)}</span><span>${esc(x.estado)}</span></div>`).join("");
+}
+async function processarFila() {
+  if (enviando) return; enviando = true;
+  const propId = S.id;
+  try {
+    while (S.fila.some(x => x.estado === "na fila")) {
+      const it = S.fila.find(x => x.estado === "na fila");
+      it.estado = "reduzindo…"; renderFila();
+      const { blob, w, h } = await reduzir(it.f);
+      if (blob.size > 20 * 1024 * 1024) { it.estado = "grande demais (máx. 20 MB)"; renderFila(); continue; }
+      it.estado = "enviando…"; renderFila();
+      try {
+        const up = await S.assets.upload(blob, { type: blob.type || "image/jpeg" });
+        const ordem = Date.now();
+        await S.db.doc(`propostas/${propId}/imagens/${up.id}`).set({ asset: up.id, tipo: palpiteTipo(it.f.name), legenda: "", ordem, w, h, nome: it.f.name.slice(0, 120), enviadoEm: agora(), por: S.uid || null });
+        if (!(S.doc && S.doc.capa) && propId === S.id) salvar("propostas/" + propId, { capa: up.id }, "update", 0);
+        it.estado = "pronta";
+      } catch (e) {
+        const c = e && e.code;
+        it.estado = c === "too_large" ? "grande demais" : c === "unsupported_type" ? "formato não aceito" : c === "quota_or_state" ? "espaço do app cheio" : c === "rate_limited" ? "aguarde e tente de novo" : "falhou";
+        if (c === "rate_limited") { renderFila(); await new Promise(r => setTimeout(r, 4000)); it.estado = "na fila"; }
+      }
+      renderFila();
+    }
+    const ok = S.fila.filter(x => x.estado === "pronta").length;
+    if (ok) toast(`${ok} foto(s) enviada(s). Confira o tipo de cada uma.`);
+    S.fila = S.fila.filter(x => x.estado !== "pronta"); renderFila();
+    salvar("propostas/" + propId, { atualizadoEm: agora() }, "update", 0);
+  } finally { enviando = false; }
+}
+
+/* ---------- ficha técnica ---------- */
+function etFicha(app) {
+  const f = S.partes.ficha || {};
+  const campo = (k, rot, un, ajuda = "") => `<label class="campo">${rot}${ajuda ? `<span class="ajuda">${ajuda}</span>` : ""}<input type="text" inputmode="decimal" data-c="${k}" value="${esc(f[k])}" placeholder="${un}"></label>`;
+  app.innerHTML = `<div class="pilha">${cab("Etapa 4 · Engenheiro e arquiteto", "Ficha técnica", "As medidas que vão para a apresentação e para o PDF. Só entra o que estiver aqui: nada é estimado pela equipe de vendas.")}
+    <div class="card"><span class="eyebrow">Piscina</span>
+      <div class="tres">${campo("piscina_area", "Área", "m²")}${campo("piscina_prof", "Profundidade máxima", "m")}${campo("piscina_volume", "Volume", "m³")}</div>
+      <div class="duas">${campo("prainha", "Extensão da prainha", "m")}${campo("piscina_formato", "Formato", "orgânico, irregular…")}</div></div>
+    <div class="card"><span class="eyebrow">Cascata</span>
+      <div class="tres">${campo("cascata_quedas", "Número de quedas", "3")}${campo("cascata_altura", "Altura total", "m")}${campo("cascata_largura", "Largura / frente d'água", "m")}</div>
+      ${campo("cascata_detalhe", "Detalhe das quedas", "Ex.: frentes de 3, 6 e 9 m; quedas de 1 m", "Escreva como aparece na prancha.")}</div>
+    <div class="card"><span class="eyebrow">Sistemas</span>
+      <div class="tres">${campo("casa_maquinas", "Casa de máquinas", "2,50 × 2,00 m")}${campo("bombas", "Bombas", "1 × 15 CV")}${campo("pontos_luz", "Pontos de luz", "40")}</div>
+      <div class="duas">${campo("estrutura", "Estrutura", "concreto fck 25, aço CA-50")}${campo("prazo_dias", "Prazo da obra", "dias")}</div></div>
+    <div class="card"><span class="eyebrow">Arquitetura e paisagismo</span>
+      <label class="campo">Implantação e acessos<textarea data-c="implantacao" style="min-height:90px">${esc(f.implantacao)}</textarea></label>
+      <label class="campo">Paisagismo e outros elementos (bar, quiosques, mirante, deck)<textarea data-c="paisagismo" style="min-height:90px">${esc(f.paisagismo)}</textarea></label>
+      <label class="campo">Pontos a confirmar<span class="ajuda">O que ainda depende de visita, sondagem ou decisão do cliente.</span><textarea data-c="confirmar" style="min-height:80px">${esc(f.confirmar)}</textarea></label></div>
+    ${rodapeEtapa()}</div>`;
+  app.querySelectorAll("[data-c]").forEach(el => el.addEventListener("input", () => {
+    S.partes.ficha = Object.assign({}, S.partes.ficha, { [el.dataset.c]: el.value });
+    salvar(`propostas/${S.id}/partes/ficha`, { [el.dataset.c]: el.value }); tocaProposta(); renderAbas();
+  }));
+}
+
+/* ---------- orçamento ---------- */
+const BLOCOS_SERV = ["Mão de obra especializada", "Supervisão técnica e criação", "Administração geral do projeto"];
+const copia = o => JSON.parse(JSON.stringify(o));
+function normalizaOrc(o) {
+  o = copia(o || {});
+  if (!Array.isArray(o.servicos) || !o.servicos.length) {
+    const tot = num((o.mdo || {}).total);
+    o.servicos = BLOCOS_SERV.map((g, k) => ({ g, itens: (k === 0 && tot) ? [{ d: "Mão de obra (valor total)", u: "vb", q: 1, p: tot }] : [] }));
+  }
+  o.grupos = Array.isArray(o.grupos) ? o.grupos : [];
+  o.mdo = Object.assign({ dias: 90, parcelas: [35, 35, 30], inclui: "" }, o.mdo || {});
+  o.obs = o.obs || "";
+  return o;
+}
+let ORC = null, desfazer = null;
+function somaGrupo(g) { return (g.itens || []).reduce((s, i) => s + (num(i.q) || 0) * (num(i.p) || 0), 0); }
+const somaLista = l => (l || []).reduce((s, g) => s + somaGrupo(g), 0);
+function etOrcamento(app) {
+  if (!S.partes.orcamento) return etOrcamentoInicio(app);
+  ORC = normalizaOrc(S.partes.orcamento);
+  app.innerHTML = `<div class="pilha">${cab("Etapa 5 · Hilton", "Orçamento", "Mude só o que for diferente neste projeto: a quantidade e o valor. Para tirar um item, toque no ✕. Para incluir, toque em “+ Adicionar item”.")}
+    ${ORC.base ? `<div class="aviso-geral">Começou com os valores de <b>${esc(ORC.base)}</b>. Confira cada linha para este cliente.</div>` : ""}
+    <div class="titulo-etapa"><span class="eyebrow">Parte 1</span><h2 style="font-size:1.5rem">Serviços da Magnus Paraíso</h2></div>
+    <div class="pilha" id="lista-servicos"></div>
+    <div class="titulo-etapa"><span class="eyebrow">Parte 2</span><h2 style="font-size:1.5rem">Materiais por grupo</h2><p>Comprados pelo cliente, com os fornecedores dele.</p></div>
+    <div class="pilha" id="lista-grupos"></div>
+    <div class="linha-btn"><button type="button" class="btn salva" id="novoGrupo">+ Novo grupo de materiais</button></div>
+    <div class="card"><span class="eyebrow">Condições</span>
+      <div class="duas">
+        <label class="campo">Dias de obra<input type="text" inputmode="numeric" id="mdoDias" value="${esc(numIn(ORC.mdo.dias))}"></label>
+        <label class="campo">Pagamento dos serviços (%)<input type="text" id="mdoParc" value="${esc((ORC.mdo.parcelas || []).join(" / "))}" placeholder="35 / 35 / 30"></label>
+      </div>
+      <label class="campo">Notas internas<span class="ajuda">Só a equipe vê. Não vai para o cliente.</span><textarea id="orcObs" style="min-height:80px">${esc(ORC.obs)}</textarea></label>
+    </div>
+    <div class="totais" id="totais"></div>
+    ${rodapeEtapa()}</div>`;
+  renderOrcLista("servicos"); renderOrcLista("grupos"); renderTotais();
+  $("#mdoDias").addEventListener("input", e => { ORC.mdo.dias = num(e.target.value); salvaOrc(); });
+  $("#mdoParc").addEventListener("input", e => { ORC.mdo.parcelas = e.target.value.split(/[\/;,\s]+/).map(num).filter(x => x !== null); salvaOrc(); });
+  $("#orcObs").addEventListener("input", e => { ORC.obs = e.target.value; salvaOrc(); });
+  $("#novoGrupo").addEventListener("click", () => {
+    ORC.grupos.push({ g: "Novo grupo", itens: [{ d: "", u: "un", q: null, p: null }] });
+    renderOrcLista("grupos", ORC.grupos.length - 1); salvaOrc();
+    const t = $(`#lista-grupos input.gn[data-g="${ORC.grupos.length - 1}"]`); if (t) { t.focus(); t.select(); }
+  });
+  ["servicos", "grupos"].forEach(k => {
+    const box = $("#lista-" + k);
+    box.addEventListener("input", e => {
+      const el = e.target, gi = Number(el.dataset.g);
+      if (isNaN(gi) || !ORC[k][gi]) return;
+      if (el.classList.contains("gn")) { ORC[k][gi].g = el.value; const s = el.closest(".grupo").querySelector(".gtit"); if (s) s.textContent = el.value; salvaOrc(); return; }
+      const ii = Number(el.dataset.i), it = ORC[k][gi].itens[ii]; if (!it) return;
+      if (el.classList.contains("q")) it.q = num(el.value);
+      else if (el.classList.contains("p")) it.p = num(el.value);
+      else if (el.classList.contains("d")) it.d = el.value;
+      else if (el.classList.contains("u")) it.u = el.value;
+      const tr = el.closest("tr"); tr.querySelector(".num").textContent = linhaTotal(it); tr.classList.toggle("sem", !(num(it.q) > 0));
+      const sum = box.querySelector(`[data-soma="${gi}"]`); if (sum) sum.textContent = brl0(somaGrupo(ORC[k][gi]));
+      salvaOrc();
+    });
+    box.addEventListener("click", e => {
+      const add = e.target.closest("[data-add]"), rm = e.target.closest("[data-rm]"), rg = e.target.closest("[data-rg]"), sim = e.target.closest("[data-rgsim]"), nao = e.target.closest("[data-rgnao]");
+      if (add) {
+        const gi = Number(add.dataset.add); ORC[k][gi].itens.push({ d: "", u: k === "servicos" ? "vb" : "un", q: 1, p: null });
+        renderOrcLista(k, gi); salvaOrc(); const ins = box.querySelectorAll(`input.d[data-g="${gi}"]`); if (ins.length) ins[ins.length - 1].focus();
+      }
+      if (rm) {
+        const [gi, ii] = rm.dataset.rm.split(",").map(Number); const [item] = ORC[k][gi].itens.splice(ii, 1);
+        desfazer = { k, gi, ii, item }; renderOrcLista(k, gi); salvaOrc();
+        toast("Item removido.", "Desfazer", () => { if (!desfazer) return; ORC[desfazer.k][desfazer.gi].itens.splice(desfazer.ii, 0, desfazer.item); renderOrcLista(desfazer.k, desfazer.gi); salvaOrc(); desfazer = null; });
+      }
+      if (rg) rg.closest(".grupo").querySelector(".confirmar").hidden = false;
+      if (nao) nao.closest(".confirmar").hidden = true;
+      if (sim) { const gi = Number(sim.dataset.rgsim); ORC.grupos.splice(gi, 1); renderOrcLista("grupos"); salvaOrc(); toast("Grupo removido."); }
+    });
+  });
+}
+function salvaOrc() {
+  ORC.mdo.total = somaLista(ORC.servicos);
+  S.partes.orcamento = copia(ORC);
+  salvar(`propostas/${S.id}/partes/orcamento`, copia(ORC), "set", 900); tocaProposta(); renderTotais(); renderAbas();
+}
+function linhaTotal(i) { return (num(i.q) && num(i.p)) ? brl(i.q * i.p) : (num(i.q) ? "a cotar" : "–"); }
+function renderOrcLista(k, aberto) {
+  const box = $("#lista-" + k); if (!box) return;
+  const abertos = new Set([...box.querySelectorAll("details[open]")].map(d => Number(d.dataset.g)));
+  if (aberto !== undefined) abertos.add(aberto);
+  if (k === "servicos" && !box.children.length) ORC.servicos.forEach((_, i) => abertos.add(i));
+  box.innerHTML = ORC[k].map((g, gi) => {
+    const usados = g.itens.filter(i => num(i.q) > 0).length;
+    return `<details class="grupo" data-g="${gi}" ${abertos.has(gi) ? "open" : ""}><summary><span style="flex:1;min-width:0"><span class="gtit">${esc(g.g)}</span> <span class="nota">· ${usados} ${usados === 1 ? "item" : "itens"}</span></span><span class="v" data-soma="${gi}">${brl0(somaGrupo(g))}</span></summary>
+      ${k === "grupos" ? `<div style="padding:4px 12px 10px"><label class="campo">Nome do grupo<input type="text" class="gn salva" data-g="${gi}" value="${esc(g.g)}"></label></div>` : ""}
+      <div class="tab-wrap"><table class="orc"><thead><tr><th>Item</th><th>Un.</th><th style="text-align:right">Qtde</th><th style="text-align:right">R$ unit.</th><th style="text-align:right">Total</th><th></th></tr></thead><tbody>
+      ${g.itens.map((i, ii) => `<tr class="${num(i.q) > 0 ? "" : "sem"}"><td><input class="d salva" data-g="${gi}" data-i="${ii}" value="${esc(i.d)}" placeholder="Descreva o item" aria-label="Descrição"></td><td data-l="Un."><input class="u salva" data-g="${gi}" data-i="${ii}" value="${esc(i.u)}" style="width:56px" aria-label="Unidade"></td><td data-l="Qtde"><input class="q salva" inputmode="decimal" data-g="${gi}" data-i="${ii}" value="${esc(numIn(i.q))}" aria-label="Quantidade"></td><td data-l="R$ unit."><input class="p salva" inputmode="decimal" data-g="${gi}" data-i="${ii}" value="${esc(numIn(i.p))}" aria-label="Valor unitário"></td><td class="num">${linhaTotal(i)}</td><td><button type="button" class="rm salva" data-rm="${gi},${ii}" aria-label="Tirar este item">✕</button></td></tr>`).join("")}
+      </tbody></table></div>
+      <div style="padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between"><button type="button" class="btn pequeno ouro salva" data-add="${gi}">+ Adicionar item</button>${k === "grupos" ? `<button type="button" class="btn pequeno perigo salva" data-rg="${gi}">Remover grupo</button>` : ""}</div>
+      ${k === "grupos" ? `<div class="confirmar" hidden style="padding:0 12px 12px">Remover o grupo “${esc(g.g)}” e todos os itens? <button type="button" class="btn perigo pequeno" data-rgsim="${gi}">Remover</button><button type="button" class="btn pequeno" data-rgnao>Manter</button></div>` : ""}
+      </details>`;
+  }).join("");
+  if (!S.podeEscrever) box.querySelectorAll(".salva").forEach(el => el.disabled = true);
+}
+function renderTotais() {
+  const t = $("#totais"); if (!t || !ORC) return;
+  const mat = somaLista(ORC.grupos), serv = somaLista(ORC.servicos);
+  t.innerHTML = `<div><small>Serviços</small><b>${brl0(serv)}</b></div><div><small>Materiais</small><b>${brl0(mat)}</b></div><div class="t"><small>Total previsto</small><b>${brl0(mat + serv)}</b></div>`;
+}
+function etOrcamentoInicio(app) {
+  const outras = S.propostas.filter(p => p.id !== S.id);
+  app.innerHTML = `<div class="pilha">${cab("Etapa 5 · Hilton", "Orçamento", "Escolha um projeto completo como ponto de partida. Todos os itens e valores já vêm prontos, e você só ajusta o que for diferente.")}
+    <div class="card">
+      <label class="campo">Começar a partir de
+        <select id="baseOrc">
+          <option value="ref">${esc(REF.ref)} · projeto completo de referência</option>
+          ${outras.map(p => `<option value="p:${esc(p.id)}">${esc((p.cliente || {}).nome || p.id)} · copiar desta proposta</option>`).join("")}
+          <option value="zero">Itens de referência, sem quantidades</option>
+        </select></label>
+      <div class="linha-btn"><button class="btn principal salva" type="button" id="comecarOrc">Começar o orçamento</button></div>
+    </div>${rodapeEtapa()}</div>`;
+  if (!S.podeEscrever) app.querySelectorAll(".salva,select").forEach(el => el.disabled = true);
+  $("#comecarOrc").addEventListener("click", async () => {
+    const v = $("#baseOrc").value; let o;
+    if (v === "ref") o = Object.assign(copia(REF), { base: REF.ref });
+    else if (v === "zero") { o = copia(REF); o.base = "itens de referência"; [...o.servicos, ...o.grupos].forEach(g => g.itens.forEach(i => { i.q = null; })); }
+    else {
+      const id = v.slice(2);
+      try {
+        const d = await S.db.doc(`propostas/${id}/partes/orcamento`).get();
+        if (!d.exists) { toast("Essa proposta ainda não tem orçamento. Escolha outra."); return; }
+        o = normalizaOrc(d.data()); o.base = ((S.propostas.find(p => p.id === id) || {}).cliente || {}).nome || id;
+      } catch { toast("Não deu para copiar agora. Tente de novo."); return; }
+    }
+    delete o.ref; o = normalizaOrc(o); o.mdo.total = somaLista(o.servicos);
+    S.partes.orcamento = o; ORC = o;
+    salvar(`propostas/${S.id}/partes/orcamento`, copia(o), "set", 0); tocaProposta();
+    etOrcamento($("#app")); renderAbas();
+  });
+}
+
+/* ---------- revisão e envio ---------- */
+function etRevisao(app) {
+  const ch = checagens();
+  const blocos = ETAPAS.filter(e => e.id !== "revisao").map(e => `<div class="card"><span class="eyebrow">${e.nome}</span><ul class="check">${ch[e.id].map(([ok, txt, opc]) => `<li><span class="mark ${ok ? "ok" : opc ? "aviso" : ""}">${ok ? "✓" : opc ? "!" : "✕"}</span><span>${esc(txt)}${!ok && opc ? " <span class='nota'>(recomendado)</span>" : ""}</span></li>`).join("")}</ul></div>`).join("");
+  const an = S.partes.analise;
+  const obrig = ETAPAS.filter(e => e.id !== "revisao").every(e => etapaOk(e.id));
+  const todas = PAPEIS.every(p => S.assin[p.id] && S.assin[p.id].ok);
+  const st = S.doc.status || "rascunho";
+  app.innerHTML = `<div class="pilha">${cab("Etapa 6 · Equipe", "Revisão e envio", "O app confere o que falta, o Claude analisa a proposta inteira e cada responsável aprova a sua parte. Com tudo aprovado, a proposta segue para a apresentação do cliente.")}
+    <div class="pilha">${blocos}</div>
+    <div class="card"><span class="eyebrow">Análise com o Claude</span>
+      <p class="nota" style="margin:0">O Claude lê o conceito, a ficha técnica, o orçamento e algumas fotos. Ele aponta o que falta e o que não bate, sugere o título e a frase do conceito e propõe a ordem das imagens na apresentação.</p>
+      <div class="linha-btn">${S.sample ? `<button class="btn ouro salva" type="button" id="analisar">${an ? "Analisar de novo" : "Analisar proposta"}</button><button class="btn pequeno" type="button" id="parar" hidden>Parar</button>` : `<span class="nota">Quando a proposta for enviada, o Claude faz a análise completa e avisa o Jachson do que faltar.</span>`}<span class="nota" id="statusAnalise">${an ? "Última análise: " + esc(dataBR(an.em)) : ""}</span></div>
+      <div class="analise" id="resAnalise">${an ? htmlAnalise(an) : ""}</div></div>
+    <div class="titulo-etapa"><span class="eyebrow">Aprovações</span><h2 style="font-size:1.5rem">Cada um aprova a sua parte</h2></div>
+    <div class="assin" id="assin">${PAPEIS.map(p => { const a = S.assin[p.id]; return `<div class="card"><b>${p.nome}</b><span class="quem">${p.oque}</span>${a && a.ok ? `<span class="selo-ok">✓ Aprovado em ${esc(dataBR(a.em))}</span><span class="quem" data-uid="${esc(a.uid || "")}"></span><button class="btn pequeno salva" type="button" data-desfaz="${p.id}">Desfazer</button>` : `<button class="btn principal pequeno salva" type="button" data-aprova="${p.id}">Aprovar</button>`}</div>`; }).join("")}</div>
+    <div class="card"><span class="eyebrow">Enviar para a apresentação</span>
+      <p style="margin:0">Status: <span class="pill ${esc(st)}">${esc(STATUS[st] || st)}</span></p>
+      ${!obrig ? `<p class="nota" style="margin:0">Ainda faltam itens obrigatórios (marcados com ✕ acima). Dá para enviar mesmo assim, mas a apresentação vai sair com lacunas.</p>` : ""}
+      ${!todas ? `<p class="nota" style="margin:0">Faltam aprovações. O ideal é os quatro aprovarem antes de enviar.</p>` : ""}
+      <div class="linha-btn">${st === "pronta" || st === "publicada" ? `<button class="btn salva" type="button" id="reabrir">Reabrir para ajustes</button>` : `<button class="btn principal salva" type="button" id="enviar">Enviar para a apresentação</button>`}</div>
+      ${st === "pronta" ? `<div class="aviso-geral">Pronta. Para gerar a apresentação personalizada, o vídeo, o PDF e a planilha do cliente, peça ao Claude: <b>“Monte a apresentação da proposta ${esc((S.doc.cliente || {}).nome || S.id)}”</b>. O código da proposta é <b>${esc(S.id)}</b>.</div>` : ""}
+      ${S.doc.link ? `<p style="margin:0">Apresentação publicada: <span class="nota">${esc(S.doc.link)}</span></p>` : ""}
+    </div></div>`;
+  nomesAprovadores();
+  $("#assin").addEventListener("click", async e => {
+    const a = e.target.closest("[data-aprova]"), d = e.target.closest("[data-desfaz]");
+    if (a) await S.db.doc(`propostas/${S.id}/assinaturas/${a.dataset.aprova}`).set({ ok: true, uid: S.uid || null, em: agora() }).catch(falhaGravar);
+    if (d) await S.db.doc(`propostas/${S.id}/assinaturas/${d.dataset.desfaz}`).set({ ok: false, uid: S.uid || null, em: agora() }).catch(falhaGravar);
+    if (a || d) { tocaProposta(); if (a && S.doc.status === "rascunho") salvar("propostas/" + S.id, { status: "revisao" }, "update", 0); }
+  });
+  $("#enviar")?.addEventListener("click", () => { salvar("propostas/" + S.id, { status: "pronta", enviadaEm: agora(), atualizadoEm: agora() }, "update", 0); S.doc.status = "pronta"; renderEtapa(); toast("Enviada para a apresentação."); });
+  $("#reabrir")?.addEventListener("click", () => { salvar("propostas/" + S.id, { status: "revisao", atualizadoEm: agora() }, "update", 0); S.doc.status = "revisao"; renderEtapa(); });
+  $("#analisar")?.addEventListener("click", analisar);
+}
+async function nomesAprovadores() {
+  if (!S.user || !S.user.profiles) return;
+  const els = [...document.querySelectorAll("[data-uid]")].filter(e => e.dataset.uid);
+  const ids = [...new Set(els.map(e => e.dataset.uid))]; if (!ids.length) return;
+  try { const ps = await S.user.profiles(ids); els.forEach(e => { const n = ps[e.dataset.uid] && ps[e.dataset.uid].name; e.textContent = n ? "por " + n : ""; }); } catch {}
+}
+function htmlAnalise(a) {
+  const lista = (arr, f) => (arr && arr.length) ? `<ul>${arr.map(f).join("")}</ul>` : `<p class="nota" style="margin:0">Nada apontado.</p>`;
+  return `
+    <div class="bloco"><h3>${esc(a.titulo_sugerido || "Sem título sugerido")}</h3><p style="margin:0">${esc(a.frase_conceito || "")}</p><p class="nota" style="margin:6px 0 0">${esc(a.parecer || "")}</p></div>
+    <div class="bloco"><b>Pendências</b>${lista(a.pendencias, p => `<li><span class="grav-${esc(p.gravidade || "baixa")}">${esc((p.gravidade || "").toUpperCase())}</span> · ${esc(p.area || "")}: ${esc(p.item || "")}</li>`)}</div>
+    <div class="bloco"><b>Inconsistências</b>${lista(a.inconsistencias, t => `<li>${esc(t)}</li>`)}</div>
+    <div class="bloco"><b>Pilares para vender</b>${lista(a.pilares, t => `<li>${esc(t)}</li>`)}</div>
+    <div class="bloco"><b>Ordem sugerida das imagens</b>${lista(a.roteiro_imagens, r => `<li>${esc(r.papel || "")}: ${esc(r.legenda || "")} <span class="nota">(${esc(r.imagem || "")})</span></li>`)}</div>
+    ${a.mensagem_whatsapp ? `<div class="bloco"><b>Mensagem para enviar o link</b><p style="margin:6px 0 0">${esc(a.mensagem_whatsapp)}</p></div>` : ""}`;
+}
+let ctlAnalise = null;
+async function analisar() {
+  const bt = $("#analisar"), st = $("#statusAnalise"), res = $("#resAnalise"), parar = $("#parar");
+  bt.disabled = true; parar.hidden = false; st.textContent = "Pensando… (pode levar até 1 minuto)";
+  const d = S.doc, o = normalizaOrc(S.partes.orcamento || {});
+  const resumo = l => l.map(g => ({ grupo: g.g, total: Math.round(somaGrupo(g)), itens: (g.itens || []).filter(i => num(i.q) > 0).map(i => `${i.d}: ${i.q} ${i.u} × ${i.p ?? "sem valor"}`) }));
+  const imgs = S.imagens.map((i, n) => ({ ref: "img" + (n + 1), tipo: i.tipo, legenda: i.legenda || "", arquivo: i.nome || "" }));
+  const dados = { cliente: d.cliente, conceito: d.conceito, ficha_tecnica: S.partes.ficha || {}, orcamento: { servicos: resumo(o.servicos), materiais_por_grupo: resumo(o.grupos), dias: o.mdo.dias, parcelas: o.mdo.parcelas }, imagens: imgs };
+  const prompt = `Você é o diretor de projetos da Magnus Paraíso (cascatas e piscinas naturais em rocha artística, do artista Alexandre Magnus). Revise esta proposta antes de virar apresentação de vendas para o cliente.
+Verifique: dados faltando; conceito fraco ou vago; medidas da ficha técnica incoerentes entre si ou com os quantitativos (ex.: volume x área x profundidade, pontos de luz na ficha x no orçamento, bombas); itens do orçamento com quantidade sem valor, valores fora do padrão (quantidade x unitário estranho), grupos vazios; imagens insuficientes por tipo.
+Não invente medidas nem valores. Responda em português do Brasil.
+Responda SÓ com um JSON neste formato:
+{"titulo_sugerido":"nome curto do conceito","frase_conceito":"uma frase de venda","parecer":"2-3 frases sobre a prontidão da proposta","pendencias":[{"area":"Cliente|Visão|Imagens|Ficha|Orçamento","item":"o que falta","gravidade":"alta|media|baixa"}],"inconsistencias":["..."],"pilares":["3 a 4 benefícios de negócio para este cliente"],"roteiro_imagens":[{"imagem":"img1","papel":"capa|antes|transformação|jornada|noite|técnica","legenda":"legenda curta"}],"mensagem_whatsapp":"mensagem de até 60 palavras na voz de Alexandre para enviar o link ao cliente"}
+
+DADOS DA PROPOSTA:
+${JSON.stringify(dados).slice(0, 60000)}`;
+  let imagens;
+  try {
+    const lim = await S.sample.limits().catch(() => null);
+    if (lim && lim.images) {
+      const escolha = [...S.imagens.filter(i => i.tipo === "antes").slice(0, 1), ...S.imagens.filter(i => i.tipo === "conceito").slice(0, 2), ...S.imagens.filter(i => i.tipo === "tecnico").slice(0, 1)].slice(0, lim.images.maxCount || 4);
+      const blobs = await Promise.all(escolha.map(i => fetch(blobUrl(i.asset)).then(r => r.ok ? r.blob() : null).catch(() => null)));
+      imagens = blobs.filter(Boolean);
+      if (imagens.length) dados.nota_imagens = "Enviadas: " + escolha.map(i => i.tipo).join(", ");
+    }
+  } catch { imagens = undefined; }
+  ctlAnalise = new AbortController();
+  parar.onclick = () => ctlAnalise && ctlAnalise.abort();
+  try {
+    const r = await S.sample.json(prompt + (imagens && imagens.length ? `\n\nAs imagens anexadas são, na ordem: ${S.imagens.filter(i => ["antes", "conceito", "tecnico"].includes(i.tipo)).slice(0, imagens.length).map(i => i.tipo).join(", ")}.` : ""), { signal: ctlAnalise.signal, modelTier: "default", images: imagens && imagens.length ? imagens : undefined, cache: false });
+    const an = Object.assign({}, r, { em: agora() });
+    S.partes.analise = an;
+    await S.db.doc(`propostas/${S.id}/partes/analise`).set(an).catch(falhaGravar);
+    res.innerHTML = htmlAnalise(an); st.textContent = "Análise salva para a equipe.";
+  } catch (e) {
+    const c = e && e.code;
+    st.textContent = c === "cancelled" ? "Análise interrompida." : c === "not_granted" ? "A análise precisa da sua permissão para usar o Claude." : c === "rate_limited" ? "Muitas análises seguidas. Tente daqui a pouco." : c === "invalid_json" ? "A resposta veio incompleta. Tente de novo." : c === "images_unavailable" ? "Sem envio de imagens aqui; tente de novo (vai só o texto)." : "Não deu para analisar agora. Tente de novo.";
+    if (c === "not_granted" || c === "sampling_disabled") bt.hidden = true;
+  } finally { bt.disabled = false; parar.hidden = true; }
+}
+
+iniciar();
+})();
+</script>
+
+</body></html>
